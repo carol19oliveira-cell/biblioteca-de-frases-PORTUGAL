@@ -228,7 +228,7 @@ export default function CheckoutModal({ isOpen, onClose, price }: CheckoutModalP
                           className="w-full px-4 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] text-white text-sm focus:outline-none focus:border-brand-orange"
                         />
                         <p className="text-2xs text-slate-400">
-                          Irá receber uma notificação na sua aplicação MB WAY para validar o pagamento dentro de 5 minutos.
+                          Irá receber uma notificação na sua aplicação MB WAY para validar o pagamento no prazo de 5 minutos.
                         </p>
                       </div>
 
@@ -335,7 +335,7 @@ export default function CheckoutModal({ isOpen, onClose, price }: CheckoutModalP
                     </div>
                     <ul className="list-disc list-inside space-y-1 text-slate-400 pl-1">
                       <li>Verifique a sua caixa de entrada e a pasta de spam.</li>
-                      <li>Descarregue as tablaturas completas em PDF e partituras.</li>
+                      <li>Descarregue as tablaturas completas em PDF e as partituras.</li>
                       <li>Assista às aulas práticas no leitor exclusivo.</li>
                     </ul>
                   </div>

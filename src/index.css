@@ -35,3 +35,48 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #f97316;
 }
+
+@keyframes blackfriday-marquee {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+.animate-blackfriday-marquee {
+  will-change: transform;
+  width: max-content;
+  animation: 56s linear infinite blackfriday-marquee;
+  display: flex;
+}
+
+@keyframes clock-rotate {
+  0% {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clock-hand-hour {
+  transform-origin: 12px 12px;
+  animation: 12s linear infinite clock-rotate;
+}
+
+.clock-hand-minute {
+  transform-origin: 12px 12px;
+  animation: 2.5s linear infinite clock-rotate;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+

@@ -32,6 +32,7 @@ import VideoPlayerMock from "./components/VideoPlayerMock";
 import FaqSection from "./components/FaqSection";
 import SocialProofToast from "./components/SocialProofToast";
 import CheckoutModal from "./components/CheckoutModal";
+import TestimonialsSection from "./components/TestimonialsSection";
 import { BenefitCard } from "./types";
 
 const benefitsData: BenefitCard[] = [
@@ -78,6 +79,49 @@ const benefitsData: BenefitCard[] = [
     iconName: "lock"
   }
 ];
+
+function AnimatedClock({ className = "w-4 h-4 text-brand-orange" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="12" x2="12" y2="8" className="clock-hand-hour" />
+      <line x1="12" y1="12" x2="12" y2="5.5" className="clock-hand-minute" />
+    </svg>
+  );
+}
+
+function BlackFridayMarquee({ className = "" }: { className?: string }) {
+  return (
+    <div className={`w-full bg-black border-y border-yellow-400/45 py-2.5 overflow-hidden select-none shadow-lg shadow-black/50 ${className}`}>
+      <div className="animate-blackfriday-marquee">
+        {[0, 1].map((group) => (
+          <div key={group} className="flex items-center shrink-0">
+            {Array.from({ length: 10 }).map((_, idx) => (
+              <span
+                key={`${group}-${idx}`}
+                className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.22em]"
+              >
+                <span className="text-yellow-400">BLACK FRIDAY</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
+                <span className="text-white">60% OFF</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -145,7 +189,7 @@ export default function App() {
         (window as any).fbq("track", "InitiateCheckout", {
           content_name: "Biblioteca de Frases para Contrabaixo",
           currency: "EUR",
-          value: 14.90
+          value: 13.90
         });
       }
 
@@ -153,8 +197,8 @@ export default function App() {
       if (typeof (window as any).gtag === "function") {
         (window as any).gtag("event", "begin_checkout", {
           currency: "EUR",
-          value: 14.90,
-          items: [{ item_name: "Biblioteca de Frases para Contrabaixo", price: 14.90 }]
+          value: 13.90,
+          items: [{ item_name: "Biblioteca de Frases para Contrabaixo", price: 13.90 }]
         });
       }
 
@@ -164,8 +208,8 @@ export default function App() {
           event: "InitiateCheckout",
           ecommerce: {
             currency: "EUR",
-            value: 14.90,
-            items: [{ item_name: "Biblioteca de Frases para Contrabaixo", price: 14.90 }]
+            value: 13.90,
+            items: [{ item_name: "Biblioteca de Frases para Contrabaixo", price: 13.90 }]
           }
         });
       }
@@ -175,7 +219,7 @@ export default function App() {
         (window as any).ttq.track("InitiateCheckout", {
           content_name: "Biblioteca de Frases para Contrabaixo",
           currency: "EUR",
-          value: 14.90
+          value: 13.90
         });
       }
 
@@ -183,7 +227,7 @@ export default function App() {
       if (typeof (window as any).utmify?.track === "function") {
         (window as any).utmify.track("InitiateCheckout", {
           currency: "EUR",
-          value: 14.90
+          value: 13.90
         });
       }
     } catch (e) {
@@ -200,12 +244,16 @@ export default function App() {
       <div className="absolute bottom-[20%] left-[-15%] w-[600px] h-[600px] ambient-glow-orange pointer-events-none opacity-30" />
 
       {/* Header Announcement Badge */}
-      <div className="w-full bg-red-600 py-2 px-4 text-center relative z-50">
-        <p className="text-xs md:text-sm font-bold text-white flex items-center justify-center gap-2 truncate">
-          <Clock className="w-4 h-4 text-white animate-pulse flex-shrink-0" />
-          <span>Últimos dias para garantir ao preço promocional 🔥</span>
+      <div className="w-full bg-gradient-to-r from-[#090d20] via-[#2b1407] to-[#090d20] border-b border-brand-orange/40 py-2.5 px-2 sm:px-4 text-center relative z-50">
+        <p className="text-[10px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.06em] sm:tracking-[0.14em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap">
+          <AnimatedClock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-brand-amber">
+            BLACK FRIDAY ANTECIPADA — TERMINA EM BREVE
+          </span>
+          <AnimatedClock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
         </p>
       </div>
+      <BlackFridayMarquee className="relative z-40 border-t-0" />
 
       <main className="w-full space-y-24 py-12 md:py-20">
         
@@ -268,7 +316,7 @@ export default function App() {
         <section id="video-section" className="text-center space-y-10 py-10 max-w-6xl mx-auto px-6">
           <div className="space-y-3">
             <h2 className="text-3xl md:text-5xl font-display font-extrabold italic tracking-tight text-white uppercase">
-              Frases prontas para <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-amber px-2">estudar e aplicar</span>
+              Frases prontas a <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-amber px-2">estudar e aplicar</span>
             </h2>
           </div>
 
@@ -343,6 +391,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* ================= TESTIMONIALS SECTION ================= */}
+        <TestimonialsSection />
+
         {/* ================= WHY STUDY PHRASES SECTION ================= */}
         <motion.section 
           initial={{ opacity: 0, y: 30 }}
@@ -370,7 +421,7 @@ export default function App() {
                   Os grandes baixistas não criam todas as ideias do zero.
                 </p>
                 <p>
-                  Desenvolvem o seu repertório ao estudar frases, adaptar ideias e incorporar novos recursos à sua própria forma de tocar.
+                  Desenvolvem o seu repertório ao estudar frases, adaptar ideias e incorporar novos recursos na sua própria forma de tocar.
                 </p>
                 <p>
                   Quanto maior for o repertório de frases, mais natural se torna criar linhas interessantes, improvisar com segurança e tocar com mais criatividade.
@@ -417,10 +468,10 @@ export default function App() {
                 </div>
                 <div>
                   <h4 className="font-bold text-white text-sm md:text-base uppercase font-display tracking-wide">
-                    Estude frases prontas e adapte ao seu estilo
+                    Estude frases prontas e adapte-as ao seu estilo
                   </h4>
                   <p className="text-xs md:text-sm text-slate-400 mt-0.5">
-                    Absorva a linguagem musical de forma prática e aplique na sua sonoridade de imediato.
+                    Absorva a linguagem musical de forma prática e aplique-a na sua sonoridade de imediato.
                   </p>
                 </div>
               </div>
@@ -429,60 +480,73 @@ export default function App() {
         </motion.section>
 
         {/* ================= CTA BUY SECTION ================= */}
-        <section id="cta-section" className="py-12 relative z-10 max-w-xl mx-auto px-6 text-center">
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-orange to-brand-amber rounded-3xl blur-2xl opacity-10 -z-10" />
+        <section id="cta-section" className="py-12 relative z-10 w-full">
+          <BlackFridayMarquee className="py-3 mb-10" />
 
-          {/* Urgency countdown timer */}
-          <div className="mb-6 inline-flex items-center gap-2 bg-brand-orange/10 border border-brand-orange/25 px-5 py-2.5 rounded-full shadow-inner animate-pulse">
-            <Clock className="w-4 h-4 text-brand-orange" />
-            <span className="text-sm md:text-base font-semibold text-white tracking-wide">
-              Desconto Especial Termina em: <span className="text-brand-orange font-mono font-bold">{formatTime(timeLeft)}</span>
-            </span>
-          </div>
+          <div className="max-w-xl mx-auto px-6 text-center relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-orange to-brand-amber rounded-3xl blur-2xl opacity-10 -z-10" />
 
-          {/* Golden Badge Border styling */}
-          <div className="relative rounded-2xl p-8 md:p-12 bg-gradient-to-b from-[#121634]/90 to-brand-card/90 border border-brand-orange/30 shadow-2xl space-y-8">
-            <div className="flex justify-center">
-              <span className="px-4 py-1.5 rounded-full bg-brand-orange text-white font-mono text-xs font-bold uppercase tracking-wider animate-pulse shadow-md shadow-brand-orange/20">
-                COMECE HOJE MESMO
-              </span>
-            </div>
+            {/* Golden Badge Border styling */}
+            <div className="relative rounded-2xl bg-gradient-to-b from-[#121634]/90 to-brand-card/90 border border-brand-orange/30 shadow-2xl">
+              <div className="p-7 sm:p-8 md:p-12 space-y-8">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <span className="px-4 py-1.5 rounded-full bg-brand-orange text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-brand-orange/20">
+                    ESPECIAL BLACK FRIDAY
+                  </span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-extrabold uppercase tracking-wider">
+                    60% OFF
+                  </span>
+                </div>
 
-            <div className="space-y-1">
-              <p className="text-slate-400 text-sm font-medium">
-                De <span className="line-through text-red-500 font-bold">€ 29</span> por apenas
-              </p>
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-3xl md:text-4xl font-extrabold text-brand-orange">€</span>
-                <span className="text-7xl md:text-8xl font-black font-display text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-400 leading-none drop-shadow-md px-2">
-                  14,90
-                </span>
-              </div>
-              <p className="text-2xs font-mono text-brand-amber uppercase tracking-widest pt-2">
-                * Pagamento único. Sem mensalidades.
-              </p>
+                <div className="space-y-3">
+                  <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight leading-snug">
+                    Desbloqueie a sua Biblioteca de Frases!
+                  </h3>
+                  <p className="text-sm sm:text-base font-mono uppercase tracking-[0.2em] text-brand-amber font-bold pt-1">
+                    por apenas
+                  </p>
 
-              <div className="pt-6 pb-4 border-t border-white/[0.05] text-left max-w-xs md:max-w-sm mx-auto space-y-2.5">
-                {[
-                  "Biblioteca de Frases para Contrabaixo",
-                  "Tablaturas completas em PDF",
-                  "Acesso à Área de Membros",
-                  "Frases Musicais",
-                  "Frases de Impacto",
-                  "Frases Rítmicas",
-                  "Playbacks de todas as frases",
-                  "Versão com metrónomo",
-                  "Versão lenta",
-                  "Acesso imediato",
-                  "Apoio via WhatsApp"
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-slate-300 text-sm">
-                    <span className="text-brand-orange font-bold text-base select-none leading-none shrink-0">✔</span>
-                    <span className="font-medium text-slate-200 leading-tight">{item}</span>
+                  <div className="pt-2 space-y-1">
+                    <p className="text-slate-400 text-sm font-medium flex items-center justify-center gap-2">
+                      <span>Preço Normal</span>
+                      <span className="line-through text-red-400 font-bold text-base">€ 34,75</span>
+                      <span>— Só Hoje:</span>
+                    </p>
+                    <div className="flex items-baseline justify-center gap-1.5 pt-1">
+                      <span className="text-3xl md:text-4xl font-extrabold text-brand-orange">€</span>
+                      <span className="text-6xl sm:text-7xl md:text-8xl font-black font-display text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-400 leading-none drop-shadow-md">
+                        13,90
+                      </span>
+                      <span className="text-lg md:text-xl font-bold font-mono text-brand-orange tracking-wider ml-1">
+                        EUR
+                      </span>
+                    </div>
+                    <p className="text-2xs font-mono text-brand-amber uppercase tracking-widest pt-2">
+                      * Pagamento único em EUR. Acesso vitalício. Sem mensalidades.
+                    </p>
                   </div>
-                ))}
-              </div>
-            </div>
+
+                  <div className="pt-6 pb-4 border-t border-white/[0.05] text-left max-w-xs md:max-w-sm mx-auto space-y-2.5">
+                    {[
+                      "Biblioteca de Frases para Contrabaixo",
+                      "Tablaturas completas em PDF",
+                      "Acesso à Área de Membros",
+                      "Frases Musicais",
+                      "Frases de Impacto",
+                      "Frases Rítmicas",
+                      "Playbacks de todas as frases",
+                      "Versão com metrónomo",
+                      "Versão lenta",
+                      "Acesso imediato",
+                      "Apoio via WhatsApp"
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-3 text-slate-300 text-sm">
+                        <span className="text-brand-orange font-bold text-base select-none leading-none shrink-0">✔</span>
+                        <span className="font-medium text-slate-200 leading-tight">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
             {/* Big Action Button */}
             <div className="space-y-4">
@@ -524,6 +588,8 @@ export default function App() {
                 </span>
               </div>
             </div>
+            </div>
+            </div>
           </div>
         </section>
 
@@ -546,7 +612,7 @@ export default function App() {
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
-        price={14.90}
+        price={13.90}
       />
     </div>
   );

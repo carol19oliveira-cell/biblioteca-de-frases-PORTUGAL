@@ -12,17 +12,17 @@ const faqData: FAQItem[] = [
   {
     id: "iniciante",
     question: "É adequado para principiantes?",
-    answer: "Sim. Se já toca o básico no baixo, domina a postura de apoio e consegue manter um groove padrão, conseguirá colher resultados imediatos com estas frases."
+    answer: "Sim. Se já toca o básico no baixo, domina a postura de apoio e consegue manter um groove padrão, conseguirá obter resultados imediatos com estas frases."
   },
   {
     id: "acesso",
     question: "Como e quando recebo o acesso?",
-    answer: "O acesso é imediato! Assim que o pagamento for confirmado (aprovado em segundos por cartão ou MB WAY), receberá um e-mail com a ligação de acesso exclusivo a toda a nossa plataforma, com as videoaulas, tablaturas completas em PDF e materiais para download."
+    answer: "O acesso é imediato! Assim que o pagamento for confirmado (aprovado em segundos por cartão ou MB WAY), receberá um e-mail com a ligação de acesso exclusivo a toda a nossa plataforma, com as videoaulas, tablaturas completas em PDF e materiais para descarregar."
   },
   {
     id: "vitalicio",
     question: "O acesso é vitalício?",
-    answer: "Com certeza! Paga apenas uma vez e tem acesso para sempre. Pode descarregar as tablaturas completas em PDF e materiais sempre que precisar e assistir aos vídeos explicativos ao seu próprio ritmo, sem prazos, renovações ou cobranças adicionais."
+    answer: "Com certeza! Paga apenas uma vez e tem acesso para sempre. Pode descarregar as tablaturas completas em PDF e os materiais sempre que precisar e assistir aos vídeos explicativos ao seu próprio ritmo, sem prazos, renovações ou cobranças adicionais."
   }
 ];
 
