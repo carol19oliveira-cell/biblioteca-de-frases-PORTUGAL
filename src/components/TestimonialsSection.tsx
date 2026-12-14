@@ -527,13 +527,13 @@ export default function TestimonialsSection({
             <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-brand-orange/40 to-transparent" />
           </div>
           <p className="text-lg sm:text-xl md:text-2xl font-display font-extrabold uppercase italic tracking-tight text-white drop-shadow-[0_2px_12px_rgba(249,115,22,0.25)]">
-            Agora é a sua vez
+            AGORA É A SUA VEZ!
           </p>
           <a
             href="#cta-section"
             className="inline-flex items-center gap-1.5 text-xs md:text-sm font-mono uppercase tracking-wider text-brand-orange hover:text-brand-amber transition-colors group cursor-pointer"
           >
-            <span>Aproveitar oferta especial</span>
+            <span>APROVEITE ESTA OFERTA ESPECIAL!</span>
             <ChevronDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
           </a>
         </div>
